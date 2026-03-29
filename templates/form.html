@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FWI Prediction</title>
+</head>
+<body>
+
+<h2>FWI Prediction</h2>
+
+<form method="POST">
+
+    Temperature: <input type="number" step="any" name="Temperature"><br><br>
+    RH: <input type="number" step="any" name="RH"><br><br>
+    Ws: <input type="number" step="any" name="Ws"><br><br>
+    Rain: <input type="number" step="any" name="Rain"><br><br>
+
+    FFMC: <input type="number" step="any" name="FFMC"><br><br>
+    DMC: <input type="number" step="any" name="DMC"><br><br>
+    ISI: <input type="number" step="any" name="ISI"><br><br>
+
+    <!-- Classes Encoding -->
+    Classes:
+    <select name="Classes">
+        <option value="0">No Fire</option>
+        <option value="1">Fire</option>
+    </select><br><br>
+
+    <!-- Region Encoding -->
+    Region:
+    <select name="Region">
+        <option value="0">Region 0</option>
+        <option value="1">Region 1</option>
+    </select><br><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction is not none %}
+    <h3>Prediction: {{ prediction }}</h3>
+{% endif %}
+
+</body>
+</html>
